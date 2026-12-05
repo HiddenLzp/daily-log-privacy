@@ -1,37 +1,292 @@
-每日记录 隐私政策
-最后更新：2026 年 12 月 4 日
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>每日记录 · 隐私政策</title>
+<style>
+  :root{
+    --bg:#f5f6f8;
+    --card:#ffffff;
+    --ink:#1c1f24;
+    --ink-2:#4b5158;
+    --ink-3:#767d86;
+    --line:#e6e8ec;
+    --accent:#2f6feb;
+    --accent-soft:#eaf1fe;
+    --warn:#b26a00;
+    --warn-soft:#fff6e5;
+    --radius:14px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:"Segoe UI","PingFang SC","Microsoft YaHei","Hiragino Sans GB",system-ui,-apple-system,sans-serif;
+    line-height:1.75;
+    -webkit-font-smoothing:antialiased;
+    padding:48px 20px 72px;
+  }
+  .wrap{max-width:860px;margin:0 auto;}
 
-一、我们收集什么
-我们不在服务器上保存你的任何个人信息。没有账号系统，不要求手机号、
-邮箱或实名信息。应用内的反馈功能只会打开你自己的邮件客户端，
-不会自动附带你的笔记、剪贴板、截图或密钥。
+  /* 头部 */
+  header{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:32px 32px 28px;
+    box-shadow:0 1px 2px rgba(16,24,40,.04),0 8px 24px rgba(16,24,40,.04);
+  }
+  .badge{
+    display:inline-block;
+    font-size:12px;
+    letter-spacing:.08em;
+    color:var(--accent);
+    background:var(--accent-soft);
+    border-radius:999px;
+    padding:4px 12px;
+    margin-bottom:14px;
+  }
+  h1{
+    margin:0;
+    font-size:28px;
+    letter-spacing:.02em;
+    display:flex;
+    align-items:baseline;
+    gap:10px;
+  }
+  h1 span.sub{font-size:17px;font-weight:500;color:var(--ink-3);}
+  .updated{
+    margin:14px 0 0;
+    font-size:13px;
+    color:var(--ink-3);
+    display:flex;
+    align-items:center;
+    gap:6px;
+  }
+  .updated svg{width:14px;height:14px;fill:currentColor;}
 
-二、你的数据存在哪里
-任务、笔记、剪贴板、截图等全部保存在你本机的加密文件中。
-数据使用 AES-256-GCM 加密，密钥由你自己设置的密码经 Argon2id 算法派生。
-我们不保存你的密码，也无法解密你的数据。
+  /* 摘要条 */
+  .tldr{
+    margin-top:22px;
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:10px;
+  }
+  .tldr div{
+    background:var(--bg);
+    border:1px solid var(--line);
+    border-radius:10px;
+    padding:12px 14px;
+    font-size:13px;
+    color:var(--ink-2);
+  }
+  .tldr b{display:block;color:var(--ink);font-size:14px;margin-bottom:2px;}
 
-三、网络访问
-应用自身不发起任何网络连接，不上传数据，不含第三方统计或广告 SDK。
-以下两项由 Windows 系统组件处理，不由应用直接联网：
-· 授权状态：由 Microsoft Store 的授权服务验证（Windows.Services.Store）
-· 应用更新：由 Microsoft Store 提供
+  /* 目录 */
+  nav{
+    margin:18px 0 0;
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:14px 18px;
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+  }
+  nav a{
+    font-size:13px;
+    text-decoration:none;
+    color:var(--ink-2);
+    border:1px solid var(--line);
+    border-radius:999px;
+    padding:5px 12px;
+    transition:.15s;
+  }
+  nav a:hover{color:var(--accent);border-color:var(--accent);background:var(--accent-soft);}
 
-四、剪贴板与屏幕截图
-剪贴板内容只在你主动粘贴时被捕获，应用不会在后台轮询剪贴板。
-截图功能只有你按下快捷键或点击按钮时才会启动，画面仅保存在本机。
-以上两类内容都不会上传。
+  /* 章节 */
+  section{
+    margin-top:18px;
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:26px 32px 28px;
+    box-shadow:0 1px 2px rgba(16,24,40,.03);
+  }
+  h2{
+    margin:0 0 14px;
+    font-size:18px;
+    display:flex;
+    align-items:center;
+    gap:10px;
+    scroll-margin-top:20px;
+  }
+  h2 .num{
+    flex:none;
+    width:26px;height:26px;
+    display:grid;place-items:center;
+    font-size:13px;
+    border-radius:8px;
+    background:var(--accent-soft);
+    color:var(--accent);
+    font-weight:600;
+  }
+  p{margin:0 0 12px;color:var(--ink-2);}
+  p:last-child{margin-bottom:0;}
+  strong{color:var(--ink);font-weight:600;}
+  code{
+    font-family:"Cascadia Mono",Consolas,"SF Mono",Menlo,monospace;
+    font-size:.9em;
+    background:#f1f2f4;
+    border:1px solid var(--line);
+    border-radius:5px;
+    padding:1px 6px;
+    color:#2b3138;
+  }
+  ul{margin:0;padding-left:0;list-style:none;}
+  li{
+    position:relative;
+    padding-left:20px;
+    margin-bottom:8px;
+    color:var(--ink-2);
+  }
+  li:last-child{margin-bottom:0;}
+  li::before{
+    content:"";
+    position:absolute;
+    left:4px;top:.72em;
+    width:5px;height:5px;
+    border-radius:50%;
+    background:var(--accent);
+  }
+  .note{
+    margin-top:14px;
+    background:var(--warn-soft);
+    border:1px solid #f2dcb4;
+    border-left:3px solid var(--warn);
+    border-radius:8px;
+    padding:12px 14px;
+    font-size:14px;
+    color:#6b4a06;
+  }
+  .note b{color:#58400a;}
+  .kv{
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    background:var(--accent-soft);
+    color:#1f4fae;
+    border-radius:6px;
+    padding:2px 8px;
+    font-size:13px;
+  }
+  a.mail{color:var(--accent);text-decoration:none;border-bottom:1px dashed var(--accent);}
+  a.mail:hover{background:var(--accent-soft);}
 
-五、找回密码
-找回密码使用你自愿绑定的 TOTP 动态验证码，以及首次设置时生成、
-由你自己保管的静态恢复码。我们没有万能恢复码，没有后门，
-无法在没有你的密码或恢复凭据的情况下打开你的数据。
-说明：为支持离线找回，TOTP 密钥以明文形式保存在你本机的 totp.json 文件中，
-该文件同样位于你的数据目录，不会上传。请妥善保管本机数据。
+  footer{
+    margin-top:22px;
+    text-align:center;
+    font-size:12px;
+    color:var(--ink-3);
+    line-height:1.9;
+  }
 
-六、数据导出与删除
-你可以在设置页导出加密迁移包，用于换机恢复。
-卸载应用不会自动删除你的数据目录；如需彻底删除，请手动删除数据目录。
+  @media (max-width:640px){
+    body{padding:24px 14px 48px;}
+    header,section{padding:20px 18px 22px;}
+    h1{font-size:22px;flex-direction:column;gap:2px;}
+    .tldr{grid-template-columns:1fr;}
+  }
+  @media print{
+    body{background:#fff;padding:0;}
+    header,section,nav{box-shadow:none;border-color:#ccc;}
+    nav{display:none;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
 
-七、联系我们
-如有隐私相关问题，请发邮件至：1223279108@qq.com
+  <header>
+    <span class="badge">PRIVACY POLICY</span>
+    <h1>每日记录 <span class="sub">隐私政策</span></h1>
+    <p class="updated">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 10V6h-2v7l5.2 3.1 1-1.7L13 12z"/></svg>
+      最后更新：2026 年 12 月 4 日
+    </p>
+    <div class="tldr">
+      <div><b>零服务器</b>不保存任何个人信息，无账号系统</div>
+      <div><b>本机加密</b>AES-256-GCM + Argon2id 派生密钥</div>
+      <div><b>不联网</b>无统计 SDK、无广告 SDK、不上传</div>
+    </div>
+  </header>
+
+  <nav>
+    <a href="#s1">一、我们收集什么</a>
+    <a href="#s2">二、你的数据存在哪里</a>
+    <a href="#s3">三、网络访问</a>
+    <a href="#s4">四、剪贴板与屏幕截图</a>
+    <a href="#s5">五、找回密码</a>
+    <a href="#s6">六、数据导出与删除</a>
+    <a href="#s7">七、联系我们</a>
+  </nav>
+
+  <section id="s1">
+    <h2><span class="num">一</span>我们收集什么</h2>
+    <p>我们<strong>不在服务器上保存你的任何个人信息</strong>。没有账号系统，不要求手机号、邮箱或实名信息。</p>
+    <p>应用内的反馈功能只会打开你自己的邮件客户端，<strong>不会自动附带你的笔记、剪贴板、截图或密钥</strong>。</p>
+  </section>
+
+  <section id="s2">
+    <h2><span class="num">二</span>你的数据存在哪里</h2>
+    <p>任务、笔记、剪贴板、截图等全部保存在<strong>你本机的加密文件中</strong>。</p>
+    <p>数据使用 <span class="kv">AES-256-GCM</span> 加密，密钥由你自己设置的密码经 <span class="kv">Argon2id</span> 算法派生。我们不保存你的密码，也无法解密你的数据。</p>
+  </section>
+
+  <section id="s3">
+    <h2><span class="num">三</span>网络访问</h2>
+    <p>应用自身<strong>不发起任何网络连接</strong>，不上传数据，不含第三方统计或广告 SDK。</p>
+    <p>以下两项由 Windows 系统组件处理，不由应用直接联网：</p>
+    <ul>
+      <li><strong>授权状态</strong>：由 Microsoft Store 的授权服务验证（<code>Windows.Services.Store</code>）</li>
+      <li><strong>应用更新</strong>：由 Microsoft Store 提供</li>
+    </ul>
+  </section>
+
+  <section id="s4">
+    <h2><span class="num">四</span>剪贴板与屏幕截图</h2>
+    <p>剪贴板内容<strong>只在你主动粘贴时被捕获</strong>，应用不会在后台轮询剪贴板。</p>
+    <p>截图功能<strong>只有你按下快捷键或点击按钮时才会启动</strong>，画面仅保存在本机。</p>
+    <p>以上两类内容都不会上传。</p>
+  </section>
+
+  <section id="s5">
+    <h2><span class="num">五</span>找回密码</h2>
+    <p>找回密码使用你自愿绑定的 <strong>TOTP 动态验证码</strong>，以及首次设置时生成、由你自己保管的<strong>静态恢复码</strong>。我们没有万能恢复码，没有后门，无法在没有你的密码或恢复凭据的情况下打开你的数据。</p>
+    <div class="note">
+      <b>说明：</b>为支持离线找回，TOTP 密钥以明文形式保存在你本机的 <code>totp.json</code> 文件中，该文件同样位于你的数据目录，不会上传。请妥善保管本机数据。
+    </div>
+  </section>
+
+  <section id="s6">
+    <h2><span class="num">六</span>数据导出与删除</h2>
+    <p>你可以在设置页导出<strong>加密迁移包</strong>，用于换机恢复。</p>
+    <p>卸载应用不会自动删除你的数据目录；如需彻底删除，请<strong>手动删除数据目录</strong>。</p>
+  </section>
+
+  <section id="s7">
+    <h2><span class="num">七</span>联系我们</h2>
+    <p>如有隐私相关问题，请发邮件至：<a class="mail" href="mailto:1223279108@qq.com">1223279108@qq.com</a></p>
+  </section>
+
+  <footer>
+    每日记录 · 隐私政策　|　最后更新：2026 年 12 月 4 日<br>
+    本文档随应用版本更新，请以应用内最新版为准。
+  </footer>
+
+</div>
+</body>
+</html>
